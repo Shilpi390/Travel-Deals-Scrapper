@@ -1,0 +1,427 @@
+.payment-page {
+  font-family: 'Arial', sans-serif;
+  background-color: #f5f5f5;
+  min-height: 100vh;
+  padding-bottom: 40px;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #007bff;
+  padding: 15px 30px;
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 26px;
+  font-weight: bold;
+  margin: 0;
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+}
+
+.nav-link {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 8px 12px;
+  transition: background-color 0.3s;
+}
+
+.nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+}
+
+.payment-content {
+  max-width: 1500px; /* Increased from 1200px to fit more content */
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+.payment-content h1 {
+  font-size: 32px;
+  color: #333;
+  text-align: center;
+  margin-bottom: 30px;
+  font-weight: 600;
+}
+
+.payment-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px; /* Reduced from 30px to fit wider content */
+  justify-content: space-between;
+  max-width: 100%; /* Ensure it uses full available width */
+}
+
+.flight-summary, .passenger-details, .payment-options {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  padding: 20px; /* Reduced from 25px for compactness */
+  flex: 1;
+  min-width: 300px; /* Reduced from 320px to allow more flexibility */
+  max-width: 480px; /* Added to cap width and prevent over-expansion */
+  overflow: hidden;
+}
+
+.flight-summary h2, .passenger-details h2, .payment-options h2 {
+  font-size: 22px;
+  color: #007bff;
+  margin-bottom: 15px; /* Reduced from 20px */
+  font-weight: 500;
+}
+
+.flight-card {
+  border: 1px solid #e0e0e0;
+  padding: 12px; /* Reduced from 15px */
+  border-radius: 5px;
+  background: #fafafa;
+}
+
+.flight-card p {
+  margin: 6px 0; /* Reduced from 8px */
+  color: #555;
+  font-size: 15px;
+}
+
+.price {
+  font-size: 20px;
+  font-weight: bold;
+  color: #28a745;
+  margin-top: 8px; /* Reduced from 10px */
+}
+
+.price span {
+  font-size: 14px;
+  color: #777;
+}
+
+.price-breakdown {
+  margin-top: 10px; /* Reduced from 15px */
+  padding: 8px; /* Reduced from 10px */
+  background: #f9f9f9;
+  border-radius: 4px;
+  border: 1px solid #e0e0e0;
+}
+
+.price-breakdown p {
+  margin: 4px 0; /* Reduced from 5px */
+  font-size: 14px;
+  color: #666;
+}
+
+.price-breakdown p:last-child {
+  font-weight: bold;
+  color: #007bff;
+  font-size: 16px;
+}
+
+.passenger-details .passenger-form {
+  margin-bottom: 0;
+  padding: 15px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background: #f9f9f9;
+}
+
+.passenger-details h3 {
+  margin: 0 0 12px; /* Reduced from 15px */
+  font-size: 18px;
+  color: #2c3e50;
+  font-weight: 500;
+}
+
+.passenger-form, .payment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px; /* Reduced from 20px */
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-size: 14px;
+  color: #333;
+  margin-bottom: 5px; /* Reduced from 6px */
+  font-weight: 500;
+}
+
+.form-group input, .form-group select {
+  padding: 10px; /* Reduced from 12px */
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  width: 100%;
+  box-sizing: border-box;
+  transition: border-color 0.3s;
+}
+
+.form-group input:focus, .form-group select:focus {
+  border-color: #007bff;
+  outline: none;
+}
+
+.form-row {
+  display: flex;
+  gap: 15px; /* Reduced from 20px */
+}
+
+.form-row .form-group {
+  flex: 1;
+}
+
+/* Seat selection and map */
+.seat-selection {
+  margin-top: 8px; /* Reduced from 10px */
+}
+
+.seat-map {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+  gap: 8px; /* Reduced from 10px */
+  margin-top: 8px;
+  max-height: 180px; /* Reduced from 200px */
+  overflow-y: auto;
+}
+
+.seat {
+  padding: 8px; /* Reduced from 10px */
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background: #fff;
+  cursor: pointer;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.seat:hover:not(.taken):not(.selected) {
+  background: #e0e0e0;
+}
+
+.seat.taken {
+  background: #ccc;
+  color: #666;
+  cursor: not-allowed;
+}
+
+.seat.selected {
+  background: #007bff;
+  color: white;
+  border-color: #007bff;
+}
+
+/* Passenger navigation */
+.passenger-navigation {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 15px; /* Reduced from 20px */
+}
+
+.nav-btn {
+  padding: 8px 15px; /* Reduced from 10px 20px */
+  font-size: 14px;
+  border: 1px solid #007bff;
+  background: #fff;
+  color: #007bff;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.nav-btn:disabled {
+  border-color: #ccc;
+  color: #ccc;
+  cursor: not-allowed;
+}
+
+.nav-btn:hover:not(:disabled) {
+  background: #007bff;
+  color: white;
+}
+
+/* Payment tabs */
+.payment-tabs {
+  display: flex;
+  gap: 12px; /* Reduced from 15px */
+  margin-bottom: 20px; /* Reduced from 25px */
+  border-bottom: 2px solid #e0e0e0;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+
+.tab {
+  padding: 10px 20px; /* Reduced from 12px 25px */
+  border: none;
+  background: #e9ecef;
+  border-radius: 5px 5px 0 0;
+  cursor: pointer;
+  font-size: 15px;
+  transition: background-color 0.3s;
+  white-space: nowrap;
+}
+
+.tab.active {
+  background: #007bff;
+  color: white;
+  font-weight: 500;
+}
+
+.tab:hover:not(.active) {
+  background: #d3d6da;
+}
+
+.terms {
+  display: flex;
+  align-items: center;
+  gap: 8px; /* Reduced from 10px */
+  margin-top: 12px; /* Reduced from 15px */
+}
+
+.terms label {
+  font-size: 13px;
+  color: #555;
+}
+
+.terms a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+.terms a:hover {
+  text-decoration: underline;
+}
+
+.pay-btn {
+  padding: 12px; /* Reduced from 14px */
+  background-color: #28a745;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+.pay-btn:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+.pay-btn:hover:not(:disabled) {
+  background-color: #218838;
+  transform: translateY(-2px);
+}
+
+.pay-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.error-message {
+  color: #dc3545;
+  text-align: center;
+  margin-top: 15px; /* Reduced from 20px */
+  font-size: 14px;
+  background: rgba(220, 53, 69, 0.1);
+  padding: 8px; /* Reduced from 10px */
+  border-radius: 4px;
+}
+
+.success-message {
+  color: #28a745;
+  text-align: center;
+  margin-top: 15px; /* Reduced from 20px */
+  font-size: 14px;
+  background: rgba(40, 167, 69, 0.1);
+  padding: 8px; /* Reduced from 10px */
+  border-radius: 4px;
+}
+
+@media (max-width: 1024px) { /* Adjusted from 768px to better handle wider layouts */
+  .payment-container {
+    flex-direction: column;
+    gap: 15px; /* Reduced from 20px */
+  }
+
+  .payment-content h1 {
+    font-size: 24px;
+  }
+
+  .flight-summary, .passenger-details, .payment-options {
+    padding: 15px; /* Reduced from 20px */
+    max-width: 100%; /* Allow full width on smaller screens */
+  }
+
+  .form-row {
+    flex-direction: column;
+    gap: 12px; /* Reduced from 15px */
+  }
+
+  .payment-tabs {
+    flex-wrap: wrap;
+    gap: 8px; /* Reduced from 10px */
+    justify-content: center;
+  }
+
+  .tab {
+    padding: 8px 12px; /* Reduced from 10px 15px */
+    font-size: 14px;
+  }
+
+  .pay-btn {
+    padding: 10px; /* Reduced from 12px */
+  }
+
+  .seat-map {
+    grid-template-columns: repeat(auto-fill, minmax(35px, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar {
+    padding: 10px 15px;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .nav-links {
+    gap: 10px;
+  }
+
+  .flight-summary h2, .passenger-details h2, .payment-options h2 {
+    font-size: 18px;
+  }
+
+  .payment-tabs {
+    gap: 6px; /* Reduced from 8px */
+  }
+
+  .tab {
+    padding: 6px 10px; /* Reduced from 8px 12px */
+    font-size: 13px;
+  }
+
+  .seat-map {
+    grid-template-columns: repeat(auto-fill, minmax(30px, 1fr));
+  }
+
+  .nav-btn {
+    padding: 6px 12px; /* Reduced from 8px 15px */
+    font-size: 13px;
+  }
+}
